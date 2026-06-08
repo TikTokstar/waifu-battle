@@ -296,9 +296,9 @@ function processVote(userId, comment, io) {
     const msg = comment.trim();
     let side = null;
 
-    if (msg.includes('1️⃣') || msg.includes('1⃣') || msg === '1') {
+    if (msg === '1' || msg.startsWith('1')) {
         side = 'left';
-    } else if (msg.includes('2️⃣') || msg.includes('2⃣') || msg === '2') {
+    } else if (msg === '2' || msg.startsWith('2')) {
         side = 'right';
     }
 

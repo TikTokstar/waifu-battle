@@ -5,6 +5,7 @@
 const socket = io();
 
 // DOM Elements
+const screens = {
     splash: document.getElementById('splash-screen'),
     submission: document.getElementById('submission-screen'),
     battle: document.getElementById('battle-screen'),
