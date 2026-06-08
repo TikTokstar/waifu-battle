@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Waifu Battle Competition — TikTok Live Tournament">
+    <title>🔥 Waifu Battle Competition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <!-- ═══ SPLASH SCREEN ═══ -->
+    <div id="splash-screen" class="screen splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-title">
+                <span class="title-fire">🔥</span>
+                <span class="title-text">WAIFU</span>
+                <span class="title-battle">BATTLE</span>
+                <span class="title-fire">🔥</span>
+            </h1>
+            <p class="splash-subtitle">VOTE IN TIKTOK CHAT WITH 1️⃣ OR 2️⃣</p>
+            <div class="tiktok-input-group" style="margin-bottom: 24px; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                <span style="font-size: 24px; font-weight: bold; color: var(--neon-cyan);">@</span>
+                <input type="text" id="tiktok-username" placeholder="TikTok Username (optional)" style="padding: 12px 16px; border-radius: 12px; border: 1px solid var(--neon-cyan); background: rgba(0,0,0,0.5); color: white; font-family: var(--font-body); font-size: 16px; width: 250px; outline: none; text-align: center;">
+            </div>
+            <div class="mode-buttons">
+                <button id="btn-classic" class="mode-btn classic-btn">
+                    <span class="mode-icon">⚔️</span>
+                    <span class="mode-label">CLASSIC</span>
+                    <span class="mode-desc">16 Preset Waifus</span>
+                </button>
+                <button id="btn-viewer" class="mode-btn viewer-btn">
+                    <span class="mode-icon">🎮</span>
+                    <span class="mode-label">VIEWER BATTLE</span>
+                    <span class="mode-desc">Viewers Submit Waifus</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ SUBMISSION PHASE ═══ -->
+    <div id="submission-screen" class="screen submission-screen hidden">
+        <button id="btn-back-splash" class="back-btn">⬅ BACK</button>
+        <div class="submission-header">
+            <h2 class="submission-title">📥 SUBMIT YOUR WAIFU</h2>
+            <p class="submission-link" id="submission-link">Open on phone: <span id="submit-url">loading...</span></p>
+        </div>
+        <div class="submission-counter" id="submission-counter">0 / 16</div>
+        <div class="submission-grid" id="submission-grid">
+            <!-- 16 slots dynamically filled -->
+        </div>
+        <button id="btn-begin" class="begin-btn" disabled>
+            <span>🏁 START BATTLES 🏁</span>
+        </button>
+        <p class="submission-hint">Waiting for at least 2 submissions...</p>
+    </div>
+
+    <!-- BRACKET OVERVIEW REMOVED -->
+
+    <!-- ═══ BATTLE SCREEN ═══ -->
+    <div id="battle-screen" class="screen battle-screen hidden">
+        <div class="top-bar">
+            <div class="round-info">
+                <span class="round-label" id="round-label">ROUND OF 16</span>
+                <span class="match-label" id="match-label">MATCH 1 / 8</span>
+            </div>
+            <div class="timer-container">
+                <div class="timer-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="timer-bg" cx="60" cy="60" r="54"/>
+                        <circle class="timer-progress" id="timer-progress" cx="60" cy="60" r="54"/>
+                    </svg>
+                    <span class="timer-text" id="timer-text">30</span>
+                </div>
+            </div>
+            <div class="vote-instructions">
+                <span class="vote-hint">CHAT <span class="emoji-hint">1️⃣</span> or <span class="emoji-hint">2️⃣</span></span>
+            </div>
+        </div>
+
+        <div class="battle-arena">
+            <div class="waifu-panel left-panel" id="left-panel">
+                <div class="waifu-glow left-glow"></div>
+                <div class="waifu-card">
+                    <div class="waifu-image-container">
+                        <img class="waifu-image" id="left-image" src="" alt="">
+                        <div class="waifu-overlay left-overlay"></div>
+                    </div>
+                    <div class="waifu-info">
+                        <h2 class="waifu-name" id="left-name">???</h2>
+                        <p class="waifu-anime" id="left-anime"></p>
+                    </div>
+                    <div class="vote-badge left-badge"><span>1️⃣</span></div>
+                </div>
+            </div>
+
+            <div class="vs-container" id="vs-container">
+                <div class="vs-ring"></div>
+                <div class="vs-ring ring-2"></div>
+                <div class="vs-badge"><span class="vs-text">VS</span></div>
+                <div class="vs-sparks">
+                    <div class="spark s1"></div><div class="spark s2"></div>
+                    <div class="spark s3"></div><div class="spark s4"></div>
+                    <div class="spark s5"></div><div class="spark s6"></div>
+                </div>
+            </div>
+
+            <div class="waifu-panel right-panel" id="right-panel">
+                <div class="waifu-glow right-glow"></div>
+                <div class="waifu-card">
+                    <div class="waifu-image-container">
+                        <img class="waifu-image" id="right-image" src="" alt="">
+                        <div class="waifu-overlay right-overlay"></div>
+                    </div>
+                    <div class="waifu-info">
+                        <h2 class="waifu-name" id="right-name">???</h2>
+                        <p class="waifu-anime" id="right-anime"></p>
+                    </div>
+                    <div class="vote-badge right-badge"><span>2️⃣</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vote-bar-container">
+            <div class="vote-counts">
+                <span class="vote-count left-count" id="left-count">0</span>
+                <span class="vote-total" id="vote-total">0 votes</span>
+                <span class="vote-count right-count" id="right-count">0</span>
+            </div>
+            <div class="vote-bar">
+                <div class="vote-fill left-fill" id="left-fill"></div>
+                <div class="vote-fill right-fill" id="right-fill"></div>
+                <div class="vote-divider" id="vote-divider"></div>
+            </div>
+            <div class="vote-percentages">
+                <span class="vote-pct" id="left-pct">50%</span>
+                <span class="vote-pct" id="right-pct">50%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ ROUND TRANSITION ═══ -->
+    <div id="transition-screen" class="screen transition-screen hidden">
+        <div class="transition-content">
+            <h2 class="transition-round" id="transition-round">QUARTER FINALS</h2>
+            <div class="transition-loader"><div class="loader-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- ═══ CHAMPION SCREEN ═══ -->
+    <div id="champion-screen" class="screen champion-screen hidden">
+        <div class="champion-content">
+            <h1 class="champion-crown">👑 CHAMPION 👑</h1>
+            <div class="champion-card">
+                <img class="champion-image" id="champion-image" src="" alt="Champion">
+                <h2 class="champion-name" id="champion-name">???</h2>
+                <p class="champion-anime" id="champion-anime"></p>
+            </div>
+            <div id="confetti-container"></div>
+        </div>
+    </div>
+
+    <!-- Global floating controls -->
+    <div id="global-controls" class="global-controls">
+        <button id="btn-mute-global" class="control-btn" title="Toggle Sound">
+            <span class="mute-icon">🔊</span>
+        </button>
+        <button id="btn-exit-global" class="control-btn hidden" title="Exit to Main Menu">
+            <span class="exit-icon">❌</span>
+        </button>
+    </div>
+
+    <!-- Vote popups -->
+    <div id="vote-particles"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

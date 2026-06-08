@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Submit your waifu for the battle!">
+    <title>Submit Your Waifu 🔥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: rgba(15, 15, 25, 0.9);
+            --pink: #ff2d7b;
+            --cyan: #00e5ff;
+            --purple: #b44dff;
+            --gold: #ffd700;
+            --text: #ffffff;
+            --text-dim: rgba(255,255,255,0.5);
+            --glass-border: rgba(255,255,255,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(ellipse at 50% 0%, rgba(180,77,255,0.1) 0%, transparent 60%);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-align: center;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .counter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: var(--cyan);
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0,229,255,0.4);
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 15px rgba(180,77,255,0.2);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            width: 100%;
+            aspect-ratio: 3/4;
+            max-height: 300px;
+            border: 2px dashed var(--glass-border);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.3s, background 0.3s;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--purple);
+            background: rgba(180,77,255,0.05);
+        }
+
+        .drop-zone.has-image {
+            border-style: solid;
+            border-color: var(--cyan);
+        }
+
+        .drop-zone-text {
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .drop-zone-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .drop-zone-label {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        .drop-zone-sublabel {
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            margin-top: 4px;
+        }
+
+        .drop-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .drop-zone .preview-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .drop-zone .change-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--cyan));
+            box-shadow: 0 0 25px rgba(180,77,255,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 35px rgba(180,77,255,0.5);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success State */
+        .success-card {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid rgba(0,255,136,0.3);
+            border-radius: 20px;
+            padding: 40px 24px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+
+        .success-card.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-icon { font-size: 64px; margin-bottom: 16px; }
+        .success-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #00ff88;
+            margin-bottom: 8px;
+        }
+        .success-msg { color: var(--text-dim); font-size: 14px; }
+
+        /* Closed State */
+        .closed-msg {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .closed-msg.show { display: block; }
+        .closed-msg h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: var(--pink);
+            margin-bottom: 8px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>🔥 SUBMIT YOUR WAIFU 🔥</h1>
+    <p class="subtitle">Upload your champion for the battle</p>
+    <div class="counter" id="counter">0 / 16 SUBMITTED</div>
+
+    <!-- Form -->
+    <div class="form-card" id="form-card">
+        <div class="input-group">
+            <label>WAIFU NAME</label>
+            <input type="text" id="waifu-name" placeholder="e.g. Zero Two" maxlength="40" required>
+        </div>
+        <div class="input-group">
+            <label>ANIME (OPTIONAL)</label>
+            <input type="text" id="waifu-anime" placeholder="e.g. Darling in the Franxx" maxlength="60">
+        </div>
+        <div class="drop-zone" id="drop-zone">
+            <div class="drop-zone-text" id="drop-text">
+                <div class="drop-zone-icon">📸</div>
+                <div class="drop-zone-label">Tap to upload or drop image</div>
+                <div class="drop-zone-sublabel">JPG, PNG, WEBP • Max 10MB</div>
+            </div>
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/gif,image/webp" capture="environment">
+        </div>
+        <button class="submit-btn" id="submit-btn" disabled>⚔️ ENTER THE BATTLE ⚔️</button>
+    </div>
+
+    <!-- Success -->
+    <div class="success-card" id="success-card">
+        <div class="success-icon">⚔️</div>
+        <div class="success-title">WAIFU SUBMITTED!</div>
+        <div class="success-msg" id="success-msg">Your waifu has entered the battle!</div>
+    </div>
+
+    <!-- Closed -->
+    <div class="closed-msg" id="closed-msg">
+        <h2>❌ SUBMISSIONS CLOSED</h2>
+        <p style="color:var(--text-dim)">The battle is already in progress or not accepting submissions.</p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const dropZone = document.getElementById('drop-zone');
+        const dropText = document.getElementById('drop-text');
+        const fileInput = document.getElementById('file-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const nameInput = document.getElementById('waifu-name');
+        const animeInput = document.getElementById('waifu-anime');
+        const counter = document.getElementById('counter');
+        const formCard = document.getElementById('form-card');
+        const successCard = document.getElementById('success-card');
+        const successMsg = document.getElementById('success-msg');
+        const closedMsg = document.getElementById('closed-msg');
+
+        let selectedFile = null;
+
+        // File selection
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) handleFile(e.target.files[0]);
+        });
+
+        // Drag & drop
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) return;
+            selectedFile = file;
+            dropZone.classList.add('has-image');
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                dropText.style.display = 'none';
+                // Remove old preview
+                const old = dropZone.querySelector('.preview-img');
+                if (old) old.remove();
+                const oldBtn = dropZone.querySelector('.change-btn');
+                if (oldBtn) oldBtn.remove();
+
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'preview-img';
+                dropZone.appendChild(img);
+
+                const btn = document.createElement('button');
+                btn.className = 'change-btn';
+                btn.textContent = 'Change';
+                btn.onclick = (ev) => { ev.stopPropagation(); fileInput.click(); };
+                dropZone.appendChild(btn);
+            };
+            reader.readAsDataURL(file);
+            checkReady();
+        }
+
+        function checkReady() {
+            submitBtn.disabled = !(selectedFile && nameInput.value.trim());
+        }
+
+        nameInput.addEventListener('input', checkReady);
+
+        // Submit
+        submitBtn.addEventListener('click', async () => {
+            if (!selectedFile || !nameInput.value.trim()) return;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ SUBMITTING...';
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+            formData.append('name', nameInput.value.trim());
+            formData.append('anime', animeInput.value.trim());
+
+            try {
+                const res = await fetch('/api/submit-waifu', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    formCard.style.display = 'none';
+                    successCard.classList.add('show');
+                    successMsg.textContent = `"${nameInput.value.trim()}" has entered the battle!`;
+                } else {
+                    alert(data.error || 'Submission failed');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '⚔️ ENTER THE BATTLE ⚔️';
+                }
+            } catch (err) {
+                alert('Connection error. Try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '⚔️ ENTER THE BATTLE ⚔️';
+            }
+        });
+
+        // Real-time updates
+        socket.on('submission_update', (data) => {
+            counter.textContent = `${data.count} / 16 SUBMITTED`;
+            if (data.count >= 16) {
+                formCard.style.display = 'none';
+                if (!successCard.classList.contains('show')) {
+                    closedMsg.classList.add('show');
+                    closedMsg.querySelector('h2').textContent = '🎉 ALL SLOTS FILLED!';
+                    closedMsg.querySelector('p').textContent = 'The battle is about to begin!';
+                }
+            }
+        });
+
+        socket.on('game_state', (data) => {
+            if (data.phase !== 'submitting') {
+                formCard.style.display = 'none';
+                closedMsg.classList.add('show');
+            }
+            if (data.submissions) {
+                counter.textContent = `${data.submissions.length} / 16 SUBMITTED`;
+            }
+        });
+
+        // Check initial status
+        fetch('/api/submission-status').then(r => r.json()).then(data => {
+            counter.textContent = `${data.count} / 16 SUBMITTED`;
+            if (!data.accepting) {
+                formCard.style.display = 'none';
+                closedMsg.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>
