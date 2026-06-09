@@ -291,7 +291,7 @@ function advanceWinner(io, winner) {
 // ─── Vote Processing ─────────────────────────────────────────────────────────
 function processVote(userId, comment, io) {
     if (game.phase !== 'battling' || game.timer <= 0) return;
-    if (game.voters.has(userId)) return;
+
 
     const msg = comment.trim();
     let side = null;
