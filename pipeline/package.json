@@ -1,0 +1,20 @@
+{
+  "name": "yt-shorts-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Watch a folder for finished Shorts and upload them to YouTube automatically",
+  "main": "src/processor.js",
+  "bin": {
+    "ytpipe": "bin/cli.js"
+  },
+  "scripts": {
+    "auth": "node bin/cli.js auth",
+    "watch": "node bin/cli.js watch",
+    "run": "node bin/cli.js run",
+    "status": "node bin/cli.js status"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0",
+    "googleapis": "^174.0.0"
+  }
+}
