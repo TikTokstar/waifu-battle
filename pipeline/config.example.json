@@ -1,0 +1,49 @@
+{
+  "inboxDir": "videos/inbox",
+  "uploadedDir": "videos/uploaded",
+  "failedDir": "videos/failed",
+
+  "defaults": {
+    "privacyStatus": "private",
+    "categoryId": "24",
+    "madeForKids": false,
+    "defaultLanguage": "en",
+    "playlistId": null,
+    "titleSuffix": " #shorts",
+    "tags": ["anime", "anime facts", "animeedit", "shorts", "jujutsu kaisen", "weeb"],
+    "descriptionTemplate": "{title}\n\n{description}\n\nDaily anime facts — subscribe for the next one.\n\n{tags}"
+  },
+
+  "schedule": {
+    "enabled": false,
+    "timezone": "Europe/Sofia",
+    "slots": ["10:00", "16:00", "20:00"],
+    "maxUploadsPerDay": 3,
+    "minLeadMinutes": 20
+  },
+
+  "validation": {
+    "requireVertical": true,
+    "minDurationSeconds": 5,
+    "maxDurationSeconds": 179,
+    "maxFileSizeMB": 256,
+    "requireAudio": true,
+    "warnOnDarkTail": true
+  },
+
+  "prepare": {
+    "enabled": false,
+    "trimEndSeconds": 0,
+    "normalizeAudio": false
+  },
+
+  "watch": {
+    "stableSeconds": 10,
+    "pollIntervalMs": 2000,
+    "extensions": [".mp4", ".mov", ".m4v", ".webm"]
+  },
+
+  "quota": {
+    "uploadsPer24h": 6
+  }
+}
